@@ -1,0 +1,890 @@
+/* ==========================================================================
+   1. ARCHITECTURAL TOKENS & SYSTEM DESIGN SYSTEM
+   ========================================================================== */
+:root {
+    --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    
+    /* Cosmic Dark Palette Core */
+    --void-deepest: #030712;
+    --void-card: #0b0f19;
+    --void-surface: #111827;
+    --void-surface-alt: #1f2937;
+    
+    /* Neon Electric Signatures */
+    --neon-indigo: #6366f1;
+    --neon-violet: #8b5cf6;
+    --neon-cyan: #06b6d4;
+    
+    /* Text Arrays */
+    --text-pure: #ffffff;
+    --text-high: #f3f4f6;
+    --text-mid: #9ca3af;
+    --text-low: #6b7280;
+    
+    /* Micro Animations Curve */
+    --bezier-elastic: cubic-bezier(0.25, 1, 0.5, 1);
+    --bezier-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s var(--bezier-smooth);
+    --transition-medium: all 0.4s var(--bezier-smooth);
+    --transition-slow: all 0.6s var(--bezier-smooth);
+}
+
+/* ==========================================================================
+   2. GLOBAL INITIALIZATION & STRUCTURAL RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: var(--void-deepest);
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-high);
+    background-color: var(--void-deepest);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-center { text-align: center; }
+.gradient-text {
+    background: linear-gradient(135deg, var(--neon-indigo) 0%, var(--neon-violet) 50%, var(--neon-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   3. COSMIC DYNAMIC BACKGROUND (STARFIELD & NEBULAS)
+   ========================================================================== */
+.space-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: radial-gradient(circle at 50% 50%, #0c1020 0%, var(--void-deepest) 100%);
+    overflow: hidden;
+}
+
+.stars-layer-1, .stars-layer-2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.15;
+    animation: driftStars 80s linear infinite;
+}
+
+.stars-layer-2 {
+    background-size: 110px 110px;
+    background-image: radial-gradient(rgba(255,255,255,0.8) 1.5px, transparent 1.5px);
+    opacity: 0.2;
+    animation: driftStars 50s linear infinite reverse;
+}
+
+.nebula-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 70%);
+    filter: blur(80px);
+    animation: breathNebula 12s ease-in-out infinite alternate;
+}
+
+@keyframes driftStars {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50%, -50%); }
+}
+@keyframes breathNebula {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+    100% { transform: scale(1.15) translate(-5%, 5%); opacity: 1; }
+}
+
+/* ==========================================================================
+   4. STICKY NAV LAYER
+   ========================================================================== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(3, 7, 18, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: var(--transition-fast);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo-dot { color: var(--neon-indigo); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-fast);
+}
+
+.nav-link i {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    transition: var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--text-pure);
+    text-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.nav-link:hover i {
+    color: var(--neon-indigo);
+    transform: translateY(-1px);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   5. COMPREHENSIVE SECTIONS & HERO HERO ARCHITECTURE
+   ========================================================================== */
+.section {
+    padding: 8rem 0;
+    position: relative;
+}
+.bg-surface-alt { background-color: rgba(11, 15, 25, 0.5); }
+
+.section-header-block {
+    margin-bottom: 4.5rem;
+}
+
+.section-pretitle {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--neon-cyan);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    letter-spacing: -0.5px;
+}
+
+/* Hero Stage Layout */
+.hero-stage {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.hero-content {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.badge-wrapper {
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: initElement 0.8s var(--bezier-elastic) 0.1s forwards;
+}
+
+.cyber-badge {
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-high);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.animate-pulse-fast {
+    color: #10b981;
+    animation: beaconPulse 1.5s ease-in-out infinite;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--text-pure);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: initElement 0.8s var(--bezier-elastic) 0.2s forwards;
+}
+
+.hero-tagline {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--text-high);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: initElement 0.8s var(--bezier-elastic) 0.3s forwards;
+}
+
+.hero-tagline .divider {
+    color: rgba(255,255,255,0.15);
+    margin: 0 0.5rem;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    max-width: 680px;
+    margin: 0 auto 3.5rem auto;
+    font-weight: 400;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: initElement 0.8s var(--bezier-elastic) 0.4s forwards;
+}
+
+.hero-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: initElement 0.8s var(--bezier-elastic) 0.5s forwards;
+}
+
+/* Buttons Core Framework */
+.btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1rem 2.25rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--transition-medium);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-indigo) 0%, var(--neon-violet) 100%);
+    color: var(--text-pure);
+    box-shadow: 0 4px 25px rgba(99, 102, 241, 0.35);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(99, 102, 241, 0.55);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-pure);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Mouse Scroll down icon framework */
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1s;
+}
+
+.mouse-icon {
+    width: 26px;
+    height: 42px;
+    border: 2px solid var(--text-low);
+    border-radius: 50px;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--neon-cyan);
+    border-radius: 50%;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollMouse 2s ease infinite;
+}
+
+/* Animations Definitions */
+@keyframes initElement {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes beaconPulse {
+    0% { transform: scale(0.95); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.5; }
+}
+@keyframes scrollMouse {
+    0% { top: 6px; opacity: 1; }
+    100% { top: 18px; opacity: 0; }
+}
+
+/* ==========================================================================
+   6. 3D INTERACTIVE ABOUT ECOSYSTEM
+   ========================================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.about-visual-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    perspective: 1500px; /* Establishes rigorous 3D spatial field coordinate */
+}
+
+.ambient-nebula {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+    z-index: 1;
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+.perspective-card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4/5;
+    background-color: var(--void-card);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 2;
+    transform-style: preserve-3d; /* Required to force multi-layer 3D separation */
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    transition: border-color var(--transition-medium);
+}
+
+.card-depth-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Forces visual element out on the Z axis toward camera view */
+    transform: translateZ(60px) scale(0.9); 
+    transform-style: preserve-3d;
+    transition: transform var(--transition-medium);
+}
+
+.profile-cutout {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.7));
+}
+
+/* Futuristic UI Frames overlaying the 3D card layout */
+.ui-frame-element {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid transparent;
+    z-index: 3;
+    pointer-events: none;
+    transform: translateZ(30px);
+    transition: var(--transition-medium);
+}
+.ui-frame-element.topleft {
+    top: 20px; left: 20px;
+    border-top-color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+}
+.ui-frame-element.bottomright {
+    bottom: 20px; right: 20px;
+    border-bottom-color: var(--neon-indigo);
+    border-right-color: var(--neon-indigo);
+}
+
+/* Hover architecture actions targeting inner 3D nodes */
+.perspective-card:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+}
+.perspective-card:hover .card-depth-content {
+    transform: translateZ(90px) scale(0.95);
+}
+.perspective-card:hover .ui-frame-element.topleft {
+    top: 15px; left: 15px; transform: translateZ(45px);
+}
+.perspective-card:hover .ui-frame-element.bottomright {
+    bottom: 15px; right: 15px; transform: translateZ(45px);
+}
+
+/* Text layouts */
+.about-text-content .lead-paragraph {
+    font-size: 1.35rem;
+    color: var(--text-pure);
+    font-family: var(--font-heading);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.about-text-content .body-paragraph {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    margin-bottom: 3rem;
+}
+
+.mini-metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid var(--neon-indigo);
+    padding: 1rem 1.5rem;
+    border-radius: 0 12px 12px 0;
+}
+
+.metric-num {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    display: block;
+    line-height: 1.2;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: var(--text-low);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   7. SKILLS CAPABILITY GRID (KINETIC MATRIX)
+   ========================================================================== */
+.skills-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.matrix-card {
+    background-color: var(--void-card);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 3rem 2.25rem;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-medium);
+}
+
+.card-glow-effect {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.1), transparent 70%);
+    opacity: 0;
+    transition: var(--transition-medium);
+}
+
+.matrix-icon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.icon-box {
+    width: 54px;
+    height: 54px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--neon-cyan);
+    transition: var(--transition-medium);
+}
+
+.tech-brand-icons {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    color: var(--text-low);
+    transition: var(--transition-medium);
+}
+
+.matrix-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-pure);
+    margin-bottom: 0.75rem;
+}
+
+.matrix-card p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+}
+
+/* Interactive execution behaviors for matrix nodes */
+.matrix-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(99, 102, 241, 0.25);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.matrix-card:hover .card-glow-effect { opacity: 1; }
+.matrix-card:hover .icon-box {
+    background: var(--neon-indigo);
+    color: var(--text-pure);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+.matrix-card:hover .tech-brand-icons { color: var(--text-high); }
+
+/* ==========================================================================
+   8. PROJECT SHOWROOM ENGINE (INTERACTIVE IMAGERY CARDS)
+   ========================================================================== */
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 3rem;
+}
+
+.showcase-card {
+    background-color: var(--void-card);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-medium);
+}
+
+.card-image-lens {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--void-deepest);
+}
+
+.card-image-lens img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-slow);
+}
+
+.lens-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, var(--void-card) 5%, rgba(11, 15, 25, 0.4) 60%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem 2rem;
+    opacity: 0.9;
+    transition: var(--transition-medium);
+}
+
+.view-tag {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    background: rgba(6, 182, 212, 0.1);
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.card-specs {
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-specs h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-pure);
+    margin-bottom: 0.85rem;
+}
+
+.card-specs p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.spec-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.spec-badges span {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-high);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    transition: var(--transition-fast);
+}
+
+/* Micro-animation hover arrays for cards */
+.showcase-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(139, 92, 246, 0.25);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+}
+
+.showcase-card:hover .card-image-lens img {
+    transform: scale(1.05);
+}
+
+.showcase-card:hover .spec-badges span {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: var(--text-pure);
+}
+
+/* ==========================================================================
+   9. RESUME INTEGRATION DISPLAY (BILLBOARD INTERACTIVE CARD)
+   ========================================================================== */
+.resume-billboard {
+    position: relative;
+    background-color: var(--void-card);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 28px;
+    padding: 5rem 2rem;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+}
+
+.billboard-glow-node {
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.billboard-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.billboard-lead {
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    margin: 1.5rem 0 3rem 0;
+}
+
+/* Pulsing visual action button overlay */
+.pulse-glow-btn {
+    animation: criticalPulse 3s infinite ease-in-out;
+}
+
+@keyframes criticalPulse {
+    0% { box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3); }
+    50% { box-shadow: 0 4px 35px rgba(99, 102, 241, 0.65); transform: translateY(-2px); }
+    100% { box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3); }
+}
+
+/* ==========================================================================
+   10. CONTACT ARCHITECTURE (CYBER TILES NAVIGATION DECK)
+   ========================================================================== */
+.contact-lead-text {
+    font-size: 1.25rem;
+    color: var(--text-mid);
+    margin-bottom: 4.5rem;
+}
+
+.cyber-social-deck {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    perspective: 1000px;
+}
+
+.cyber-social-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.tile-inner {
+    width: 80px;
+    height: 80px;
+    background-color: var(--void-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    color: var(--text-high);
+    transform: translateZ(0px);
+    transition: var(--transition-medium);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.tile-label {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-low);
+    margin-top: 1.25rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transform: translateZ(0px);
+    transition: var(--transition-medium);
+}
+
+/* Elite mouse interaction overrides utilizing 3D scale models */
+.cyber-social-tile:hover .tile-inner {
+    background: linear-gradient(135deg, var(--neon-indigo) 0%, var(--neon-violet) 100%);
+    color: var(--text-pure);
+    border-color: transparent;
+    transform: translateZ(30px);
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.45);
+}
+
+.cyber-social-tile:hover .tile-label {
+    color: var(--text-pure);
+    transform: translateZ(20px);
+}
+
+/* ==========================================================================
+   11. FOOTER EXTRACTION LAYERS
+   ========================================================================== */
+footer {
+    background-color: #02050c;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.copyright-notice {
+    font-size: 0.9rem;
+    color: var(--text-low);
+}
+
+/* ==========================================================================
+   12. FLUID RESPONSIVE MEDIA BREAKPOINTS ENGINE
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 3.75rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 5rem; }
+    .about-visual-wrapper { order: -1; }
+    .showcase-grid { grid-template-columns: 1fr; max-width: 650px; margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+    header { padding: 0.5rem 0; }
+    .header-container { flex-direction: column; gap: 1rem; }
+    .nav-links { gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+    .hero-title { font-size: 2.75rem; }
+    .hero-tagline { font-size: 1.35rem; }
+    .section-title { font-size: 2.2rem; }
+    .cyber-social-deck { gap: 2rem; }
+}
