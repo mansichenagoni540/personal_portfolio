@@ -407,7 +407,7 @@ header {
     position: relative;
     display: flex;
     justify-content: center;
-    perspective: 1500px; /* Establishes rigorous 3D spatial field coordinate */
+    perspective: 1500px;
 }
 
 .ambient-nebula {
@@ -429,7 +429,7 @@ header {
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     z-index: 2;
-    transform-style: preserve-3d; /* Required to force multi-layer 3D separation */
+    transform-style: preserve-3d;
     overflow: hidden;
     box-shadow: 0 30px 60px rgba(0,0,0,0.5);
     transition: border-color var(--transition-medium);
@@ -444,8 +444,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Forces visual element out on the Z axis toward camera view */
-    transform: translateZ(60px) scale(0.9); 
+    transform: translateZ(60px) scale(0.9);
     transform-style: preserve-3d;
     transition: transform var(--transition-medium);
 }
@@ -458,7 +457,6 @@ header {
     filter: drop-shadow(0 15px 30px rgba(0,0,0,0.7));
 }
 
-/* Futuristic UI Frames overlaying the 3D card layout */
 .ui-frame-element {
     position: absolute;
     width: 30px;
@@ -480,7 +478,6 @@ header {
     border-right-color: var(--neon-indigo);
 }
 
-/* Hover architecture actions targeting inner 3D nodes */
 .perspective-card:hover {
     border-color: rgba(99, 102, 241, 0.3);
 }
@@ -494,7 +491,6 @@ header {
     bottom: 15px; right: 15px; transform: translateZ(45px);
 }
 
-/* Text layouts */
 .about-text-content .lead-paragraph {
     font-size: 1.35rem;
     color: var(--text-pure);
@@ -609,7 +605,6 @@ header {
     line-height: 1.6;
 }
 
-/* Interactive execution behaviors for matrix nodes */
 .matrix-card:hover {
     transform: translateY(-6px);
     border-color: rgba(99, 102, 241, 0.25);
@@ -722,7 +717,6 @@ header {
     transition: var(--transition-fast);
 }
 
-/* Micro-animation hover arrays for cards */
 .showcase-card:hover {
     transform: translateY(-8px);
     border-color: rgba(139, 92, 246, 0.25);
@@ -776,7 +770,6 @@ header {
     margin: 1.5rem 0 3rem 0;
 }
 
-/* Pulsing visual action button overlay */
 .pulse-glow-btn {
     animation: criticalPulse 3s infinite ease-in-out;
 }
@@ -841,7 +834,6 @@ header {
     transition: var(--transition-medium);
 }
 
-/* Elite mouse interaction overrides utilizing 3D scale models */
 .cyber-social-tile:hover .tile-inner {
     background: linear-gradient(135deg, var(--neon-indigo) 0%, var(--neon-violet) 100%);
     color: var(--text-pure);
@@ -888,477 +880,7 @@ footer {
     .section-title { font-size: 2.2rem; }
     .cyber-social-deck { gap: 2rem; }
 }
-/* ==========================================================================
-   13. EMBEDDED 3D ANIMATED PROJECT CARD SCENES
-   ========================================================================== */
-.project-3d-scene {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 800px;
-    background: radial-gradient(circle at center, #111c38 0%, #060913 100%);
-}
 
-/* Perspective Perspective Perspective Grid Floor */
-.grid-floor {
-    position: absolute;
-    bottom: -30%;
-    width: 200%;
-    height: 100%;
-    background-image: 
-        linear-gradient(rgba(99, 102, 241, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
-    background-size: 20px 20px;
-    transform: rotateX(75deg);
-    transform-origin: bottom center;
-    opacity: 0.6;
-}
-
-/* Inner 3D Container tracking rotations */
-.floating-3d-wrapper {
-    position: relative;
-    transform-style: preserve-3d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: sceneFloat 4s ease-in-out infinite alternate;
-}
-
-.tech-3d-icon {
-    font-size: 4.5rem;
-    position: relative;
-    z-index: 5;
-    transform: translateZ(30px);
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
-    transition: var(--transition-medium);
-}
-
-/* Specific Card Layout Theme 1: AyurBot */
-.scene-ayurbot .tech-3d-icon {
-    color: #10b981;
-    text-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
-}
-
-.scene-ayurbot .glow-orb {
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
-    border-radius: 50%;
-    filter: blur(5px);
-    animation: pulseGlow 2s infinite ease-in-out alternate;
-}
-
-/* Specific Card Layout Theme 2: Schemes Portal */
-.scene-schemes .tech-3d-icon {
-    color: var(--neon-cyan);
-    text-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
-}
-
-.scanning-laser {
-    position: absolute;
-    width: 120px;
-    height: 4px;
-    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-    box-shadow: 0 0 15px var(--neon-cyan);
-    z-index: 6;
-    animation: scanLaser 2.5s infinite ease-in-out;
-}
-
-/* Particle streams running up from floor backgrounds */
-.particle-stream {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px);
-    background-size: 40px 40px;
-    animation: particleUp 8s linear infinite;
-    opacity: 0.4;
-}
-
-/* --- Card Animations Engines --- */
-@keyframes sceneFloat {
-    0% { transform: translateY(5px) rotateY(-5deg); }
-    100% { transform: translateY(-15px) rotateY(10deg); }
-}
-
-@keyframes pulseGlow {
-    0% { transform: scale(0.8); opacity: 0.5; }
-    100% { transform: scale(1.3); opacity: 1; }
-}
-
-@keyframes scanLaser {
-    0% { top: -40px; opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { top: 40px; opacity: 0; }
-}
-
-@keyframes particleUp {
-    0% { background-position: 0 0; }
-    100% { background-position: 0 -300px; }
-}
-
-/* Interactive Hover Enhancements */
-.showcase-card:hover .tech-3d-icon {
-    transform: translateZ(60px) scale(1.15) rotate(10deg);
-}
-.showcase-card:hover .project-3d-scene {
-    background: radial-gradient(circle at center, #17264d 0%, #060913 100%);
-}
-/* ==========================================================================
-   13. IMMERSIVE FULL-BLEED 3D PROJECT CARD ECOSYSTEM
-   ========================================================================== */
-.project-3d-scene {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 1000px;
-    transition: var(--transition-medium);
-}
-
-/* Base Color Themes per canvas */
-.scene-ayurbot {
-    background: radial-gradient(circle at center, #062f22 0%, #020b08 100%);
-}
-.scene-schemes {
-    background: radial-gradient(circle at center, #072b3b 0%, #020a0f 100%);
-}
-
-/* Perspective Grid Floor extending across whole frame */
-.grid-floor {
-    position: absolute;
-    bottom: -50%;
-    width: 200%;
-    height: 140%;
-    background-size: 24px 24px;
-    transform: rotateX(80deg);
-    transform-origin: bottom center;
-    opacity: 0.25;
-    transition: var(--transition-medium);
-}
-.scene-ayurbot .grid-floor {
-    background-image: 
-        linear-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 185, 129, 0.15) 1px, transparent 1px);
-}
-.scene-schemes .grid-floor {
-    background-image: 
-        linear-gradient(rgba(6, 182, 212, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6, 182, 212, 0.15) 1px, transparent 1px);
-}
-
-/* Background Cyber Vector Overlay Pattern (Fills Card Space completely) */
-.abstract-matrix-bg {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    opacity: 0.12;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%2310b981' fill-opacity='0.4'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2v2h-2V0zm0 4h2v2h-2V4zm0 4h2v2h-2V8zm0 12h2v2h-2v-2zm0 12h2v2h-2v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm20 0h2v2h-2v-2zm4 0h2v2h-2v-2z'/%3E%3C/g%3E%3C/svg%3E");
-    transition: var(--transition-medium);
-}
-.network-mesh {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%2306b6d4' stroke-width='0.7' stroke-opacity='0.3'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Interactive Floating Centerpiece Architecture */
-.floating-3d-centerpiece {
-    position: relative;
-    transform-style: preserve-3d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: cinematicFloat 5s ease-in-out infinite alternate;
-}
-
-
-.visual-main-node {
-    font-size: 5.5rem;
-    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.8));
-    transition: var(--transition-medium);
-}
-.scene-ayurbot .visual-main-node {
-    color: #10b981;
-    text-shadow: 0 0 40px rgba(16, 185, 129, 0.7);
-}
-.scene-schemes .visual-main-node {
-    color: var(--neon-cyan);
-    text-shadow: 0 0 40px rgba(6, 182, 212, 0.7);
-}
-
-/* Cinematic Energy Rings */
-.pulse-energy-ring {
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    border: 2px dashed rgba(16, 185, 129, 0.4);
-    border-radius: 50%;
-    transform: rotateX(70deg) translateZ(-10px);
-    animation: spinRing 12s linear infinite;
-}
-.pulse-energy-ring.outer {
-    width: 190px;
-    height: 190px;
-    border: 1px solid rgba(16, 185, 129, 0.15);
-    animation: spinRing 20s linear infinite reverse;
-}
-
-/* Holographic Laser Sheet Scanner */
-.hologram-scan-bar {
-    position: absolute;
-    width: 260px;
-    height: 6px;
-    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-    box-shadow: 0 0 25px var(--neon-cyan), 0 0 10px rgba(6, 182, 212, 0.5);
-    animation: cyberScan 3s ease-in-out infinite;
-    z-index: 4;
-}
-
-/* Particle Weather Flow Layer */
-.particle-weather {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-    background-size: 30px 30px;
-    animation: flowUpwards 10s linear infinite;
-    opacity: 0.5;
-}
-.particle-weather.variants {
-    background-size: 45px 45px;
-    background-image: radial-gradient(rgba(6, 182, 212, 0.2) 1.2px, transparent 1.2px);
-    animation: flowUpwards 7s linear infinite;
-}
-
-/* --- Core Keyframes Array --- */
-@keyframes cinematicFloat {
-    0% { transform: translateY(12px) rotateY(-8deg) rotateX(4deg); }
-    100% { transform: translateY(-16px) rotateY(12deg) rotateX(-4deg); }
-}
-@keyframes spinRing {
-    100% { transform: rotateX(70deg) rotateZ(360deg); }
-}
-@keyframes cyberScan {
-    0% { transform: translateY(-70px) translateZ(40px); opacity: 0; }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% { transform: translateY(70px) translateZ(40px); opacity: 0; }
-}
-@keyframes flowUpwards {
-    0% { background-position: 0 0; }
-    100% { background-position: 0 -300px; }
-}
-
-/* --- Card Active Hover Interactions --- */
-.showcase-card:hover .project-3d-scene {
-    transform: scale(1.02);
-}
-.showcase-card:hover .scene-ayurbot {
-    background: radial-gradient(circle at center, #0b4633 0%, #020b08 100%);
-}
-.showcase-card:hover .scene-schemes {
-    background: radial-gradient(circle at center, #0b3f57 0%, #020a0f 100%);
-}
-.showcase-card:hover .visual-main-node {
-    transform: translateZ(90px) scale(1.12) rotate(8deg);
-}
-.showcase-card:hover .grid-floor {
-    opacity: 0.45;
-}
-.showcase-card:hover .abstract-matrix-bg {
-    opacity: 0.22;
-}
-/* ==========================================================================
-   13. IMMERSIVE FULL-BLEED 3D PROJECT CARD ECOSYSTEM
-   ========================================================================== */
-.project-3d-scene {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 1000px;
-    transition: var(--transition-medium);
-}
-
-/* Base Color Themes per canvas */
-.scene-ayurbot {
-    background: radial-gradient(circle at center, #062f22 0%, #020b08 100%);
-}
-.scene-schemes {
-    background: radial-gradient(circle at center, #072b3b 0%, #020a0f 100%);
-}
-
-/* Perspective Grid Floor extending across whole frame */
-.grid-floor {
-    position: absolute;
-    bottom: -50%;
-    width: 200%;
-    height: 140%;
-    background-size: 24px 24px;
-    transform: rotateX(80deg);
-    transform-origin: bottom center;
-    opacity: 0.25;
-    transition: var(--transition-medium);
-}
-.scene-ayurbot .grid-floor {
-    background-image: 
-        linear-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 185, 129, 0.15) 1px, transparent 1px);
-}
-.scene-schemes .grid-floor {
-    background-image: 
-        linear-gradient(rgba(6, 182, 212, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6, 182, 212, 0.15) 1px, transparent 1px);
-}
-
-/* Background Cyber Vector Overlay Pattern (Fills Card Space completely) */
-.abstract-matrix-bg {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    opacity: 0.12;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%2310b981' fill-opacity='0.4'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2v2h-2V0zm0 4h2v2h-2V4zm0 4h2v2h-2V8zm0 12h2v2h-2v-2zm0 12h2v2h-2v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm20 0h2v2h-2v-2zm4 0h2v2h-2v-2z'/%3E%3C/g%3E%3C/svg%3E");
-    transition: var(--transition-medium);
-}
-.network-mesh {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%2306b6d4' stroke-width='0.7' stroke-opacity='0.3'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Interactive Floating Centerpiece Architecture */
-.floating-3d-centerpiece {
-    position: relative;
-    transform-style: preserve-3d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: cinematicFloat 5s ease-in-out infinite alternate;
-}
-
-/* Alpha-character prefix applied here to fix compilation rules */
-.core-3d-element {
-    transform-style: preserve-3d;
-    transform: translateZ(50px);
-}
-
-.visual-main-node {
-    font-size: 5.5rem;
-    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.8));
-    transition: var(--transition-medium);
-}
-.scene-ayurbot .visual-main-node {
-    color: #10b981;
-    text-shadow: 0 0 40px rgba(16, 185, 129, 0.7);
-}
-.scene-schemes .visual-main-node {
-    color: var(--neon-cyan);
-    text-shadow: 0 0 40px rgba(6, 182, 212, 0.7);
-}
-
-/* Cinematic Energy Rings */
-.pulse-energy-ring {
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    border: 2px dashed rgba(16, 185, 129, 0.4);
-    border-radius: 50%;
-    transform: rotateX(70deg) translateZ(-10px);
-    animation: spinRing 12s linear infinite;
-}
-.pulse-energy-ring.outer {
-    width: 190px;
-    height: 190px;
-    border: 1px solid rgba(16, 185, 129, 0.15);
-    animation: spinRing 20s linear infinite reverse;
-}
-
-/* Holographic Laser Sheet Scanner */
-.hologram-scan-bar {
-    position: absolute;
-    width: 260px;
-    height: 6px;
-    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-    box-shadow: 0 0 25px var(--neon-cyan), 0 0 10px rgba(6, 182, 212, 0.5);
-    animation: cyberScan 3s ease-in-out infinite;
-    z-index: 4;
-}
-
-/* Particle Weather Flow Layer */
-.particle-weather {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-    background-size: 30px 30px;
-    animation: flowUpwards 10s linear infinite;
-    opacity: 0.5;
-}
-.particle-weather.variants {
-    background-size: 45px 45px;
-    background-image: radial-gradient(rgba(6, 182, 212, 0.2) 1.2px, transparent 1.2px);
-    animation: flowUpwards 7s linear infinite;
-}
-
-/* --- Core Keyframes Array --- */
-@keyframes cinematicFloat {
-    0% { transform: translateY(12px) rotateY(-8deg) rotateX(4deg); }
-    100% { transform: translateY(-16px) rotateY(12deg) rotateX(-4deg); }
-}
-@keyframes spinRing {
-    100% { transform: rotateX(70deg) rotateZ(360deg); }
-}
-@keyframes cyberScan {
-    0% { transform: translateY(-70px) translateZ(40px); opacity: 0; }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% { transform: translateY(70px) translateZ(40px); opacity: 0; }
-}
-@keyframes flowUpwards {
-    0% { background-position: 0 0; }
-    100% { background-position: 0 -300px; }
-}
-
-/* --- Card Active Hover Interactions --- */
-.showcase-card:hover .project-3d-scene {
-    transform: scale(1.02);
-}
-.showcase-card:hover .scene-ayurbot {
-    background: radial-gradient(circle at center, #0b4633 0%, #020b08 100%);
-}
-.showcase-card:hover .scene-schemes {
-    background: radial-gradient(circle at center, #0b3f57 0%, #020a0f 100%);
-}
-.showcase-card:hover .visual-main-node {
-    transform: translateZ(90px) scale(1.12) rotate(8deg);
-}
-.showcase-card:hover .grid-floor {
-    opacity: 0.45;
-}
-.showcase-card:hover .abstract-matrix-bg {
-    opacity: 0.22;
-}
 /* ==========================================================================
    13. IMMERSIVE FULL-BLEED 3D PROJECT CARD ECOSYSTEM
    ========================================================================== */
